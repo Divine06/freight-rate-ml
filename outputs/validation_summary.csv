@@ -1,0 +1,7 @@
+model,MAE,MedAE,MAPE_%,MedAPE_%,WAPE_%,RMSE
+Baseline: median $/mile by equipment,233.25,114.14,10.49,6.96,9.83,669.52
+GBM (L1 loss) + raw market_index,130.64,55.28,5.79,3.07,5.5,634.21
+"GBM (L1 loss), no market_index",112.62,39.42,5.09,2.18,4.76,628.08
+GBM (L1 loss) + detrended market_index,111.31,38.88,5.04,2.11,4.7,627.24
+Robust log-linear only (detrended mi),102.98,33.85,4.67,1.85,4.34,626.12
+Log-linear + GBM residual boost [FINAL],100.34,29.77,4.43,1.67,4.23,624.65
