@@ -66,7 +66,7 @@ def main():
                     p = LogRateModel().fit(Xt, t.posted_rate).predict(Xv)
                 else:
                     p = HybridModel(boost=spec["boost"]).fit(Xt, t.posted_rate).predict(Xv)
-            rows.append({"model": name, "fold": b[:7], **metrics(v.posted_rate, pd.Series(np.asarray(p), index=v.index))})
+            rows.append({"model": name, "fold": a[:7], **metrics(v.posted_rate, pd.Series(np.asarray(p), index=v.index))})
         print("done:", name, flush=True)
     res = pd.DataFrame(rows)
     res.to_csv(OUT / "validation_by_fold.csv", index=False)
